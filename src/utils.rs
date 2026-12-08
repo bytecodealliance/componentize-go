@@ -498,7 +498,7 @@ pub fn install_go(
         let Some(cache_dir) = dirs::cache_dir() else {
             bail!("unable to determine cache directory for current user");
         };
-        cache_dir.join("componentize-go").join("v2")
+        cache_dir.join("componentize-go").join("v3")
     });
 
     let name = &format!("go-{os}-{arch}-bootstrap");
@@ -523,7 +523,7 @@ pub fn install_go(
 
     if !bin.exists() {
         let url = url.unwrap_or(format!(
-            "https://github.com/dicej/go/releases/download/go{PATCHED_GO_VERSION}-wasi-on-idle/{name}.tbz"
+            "https://github.com/dicej/go/releases/download/go{PATCHED_GO_VERSION}-wasi-on-idle-v2/{name}.tbz"
         ));
 
         // Provide a generous timeout window for users with slow internet
